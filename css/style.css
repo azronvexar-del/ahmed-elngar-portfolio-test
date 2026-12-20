@@ -673,3 +673,21 @@ html[dir="rtl"] .hero-portrait{margin-top:-14px}
 img{height:auto}
 .show-thumb img{height:100%}
 .cert-preview img{width:auto;max-width:100%;max-height:600px;object-fit:contain;margin-inline:auto}
+
+/* ---------- PC: compact project cards, 3 across ---------- */
+@media (min-width:1021px){
+  #projList{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(34px,4vw,48px);align-items:stretch}
+  .proj-card{margin-top:0;display:flex}
+  .proj-grid{display:flex;flex-direction:column;flex:1;width:100%}
+  .proj-phones{order:-1;min-height:318px;flex:none}
+  .proj-phones .phone{width:138px;border-radius:26px}
+  .proj-phones .phone img{border-radius:25px}
+  .proj-phones .ph-a{inset-inline-start:7%;top:54px}
+  .proj-phones .ph-b{width:154px;inset-inline-start:32%;top:16px}
+  .proj-phones .ph-c{inset-inline-end:-5%;top:70px}
+  .proj-info{padding:26px 26px 30px;gap:12px;justify-content:flex-start;flex:1}
+  .proj-meta{font-size:11px;gap:10px}
+  .proj-name{font-size:42px}
+  .proj-desc{font-size:15px;max-width:none}
+  .proj-actions{margin-top:auto;padding-top:8px;gap:16px}
+}
