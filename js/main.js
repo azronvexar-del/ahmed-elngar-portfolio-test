@@ -51,7 +51,7 @@ en:{
   jmCollege:"COLLEGE", jmCollegeSub:"Business Information Systems (BIS) · Class of 2027",
   jmLocation:"LOCATION", jmLocSub:"Maadi — studying & building here",
   jmFocus:"FOCUS", toolsWord:"tools I reach for",
-  expDone:"Completed", expOngoing:"Ongoing",
+  expDone:"Completed",
   expChallenge:"CHALLENGE", expAction:"ACTION", expResult:"RESULT",
   availableWord:"Available",
   availableSub:"Open to junior Flutter roles, internships and freelance app projects — while finishing my BIS degree (Class of 2027).",
@@ -103,7 +103,7 @@ ar:{
   jmCollege:"الكلية", jmCollegeSub:"نظم معلومات الأعمال (BIS) · خريج 2027",
   jmLocation:"المكان", jmLocSub:"المعادي — بدرس وببني هنا",
   jmFocus:"التركيز", toolsWord:"أدوات بعتمد عليها",
-  expDone:"مكتمل", expOngoing:"جارٍ",
+  expDone:"مكتمل",
   expChallenge:"التحدي", expAction:"الإجراء", expResult:"النتيجة",
   availableWord:"متاح",
   availableSub:"متاح لوظائف Flutter للمبتدئين، وتدريب، ومشاريع تطبيقات فريلانس — وأنا بكمّل بكالوريوس نظم معلومات الأعمال (خريج 2027).",
@@ -251,7 +251,7 @@ var PROJECTS = [
 }
 ];
 
-/* ================= DATA 3: certificates (all six, real images) ================= */
+/* ================= DATA 3: certificates (four, real images) ================= */
 var CERTS = [
   { img:"assets/images/cert-iti-flutter.webp",
     title:{en:"Cross-Platform Mobile App Development with Flutter", ar:"تطوير تطبيقات الموبايل متعددة المنصات بـ Flutter"},
@@ -263,16 +263,6 @@ var CERTS = [
     issuer:{en:"Certificate of Completion · Eng. Hady Heikal · 30 hours", ar:"شهادة إتمام · م. هادي هيكل · 30 ساعة"},
     date:{en:"3 Sep 2026", ar:"3 سبتمبر 2026"},
     detail:{en:"Certificate of Completion · 30 hours with Eng. Hady Heikal.", ar:"شهادة إتمام · 30 ساعة مع م. هادي هيكل."} },
-  { img:"assets/images/cert-eg24-flutter.webp",
-    title:{en:"Flutter & Dart Course", ar:"كورس Flutter & Dart"},
-    issuer:{en:"Egypt Academy 24 (EG-24)", ar:"Egypt Academy 24 (EG-24)"},
-    date:{en:"4 Sep 2026", ar:"4 سبتمبر 2026"},
-    detail:{en:"Verification No. 398C397DCAA1 · Egypt Academy 24 (EG-24).", ar:"رقم التحقق 398C397DCAA1 · Egypt Academy 24 (EG-24)."} },
-  { img:"assets/images/cert-orbscope.webp",
-    title:{en:"Cross-Platform Mobile App Developer", ar:"مطوّر تطبيقات موبايل متعددة المنصات"},
-    issuer:{en:"OrbScope Academy · Certificate of Appreciation", ar:"OrbScope Academy · شهادة تقدير"},
-    date:{en:"Certificate of Appreciation", ar:"شهادة تقدير"},
-    detail:{en:"Certificate of Appreciation from OrbScope Academy.", ar:"شهادة تقدير من OrbScope Academy."} },
   { img:"assets/images/cert-excel-access.webp",
     title:{en:"Excel 2019 & Access 2019", ar:"Excel 2019 & Access 2019"},
     issuer:{en:"Microsoft Egypt · Ministry of Youth & Sports", ar:"Microsoft Egypt · وزارة الشباب والرياضة"},
@@ -349,14 +339,14 @@ var EXPERIENCE = [
     r:{en:"Finished the track with practical projects and a solid foundation in building cross-platform mobile apps.",
        ar:"خلّصت المسار بمشاريع عملية وأساس قوي في بناء تطبيقات موبايل متعددة المنصات."} },
   { logo:"assets/images/depi-logo.webp", logoAlt:"Digital Egypt Pioneers Initiative (DEPI)",
-    title:{en:"DEPI Training", ar:"تدريب DEPI"}, status:"ongoing",
+    title:{en:"DEPI Training", ar:"تدريب DEPI"}, status:"done",
     sub:{en:"Mobile app development with Flutter & Dart", ar:"تطوير تطبيقات الموبايل بـ Flutter وDart"},
-    c:{en:"Go deeper into mobile app development with Flutter and Dart while keeping up with a structured training pace.",
-       ar:"أتعمّق أكتر في تطوير تطبيقات الموبايل بـ Flutter وDart وأنا ماشي على إيقاع تدريب منظّم."},
-    a:{en:"Taking part in DEPI training and practicing through real projects such as FitLife.",
-       ar:"بشارك في تدريب DEPI وبتدرّب من خلال مشاريع حقيقية زي FitLife."},
-    r:{en:"A growing project portfolio and stronger Flutter and Dart skills as the program continues.",
-       ar:"بورتفوليو مشاريع بيكبر ومهارات Flutter وDart أقوى مع استمرار البرنامج."} }
+    c:{en:"Deepen my mobile app development with Flutter and Dart within a structured training program.",
+       ar:"أتعمّق أكتر في تطوير تطبيقات الموبايل بـ Flutter وDart ضمن برنامج تدريب منظّم."},
+    a:{en:"Completed DEPI training and practiced through real projects such as FitLife.",
+       ar:"كمّلت تدريب DEPI وتدرّبت من خلال مشاريع حقيقية زي FitLife."},
+    r:{en:"Finished the program with a stronger project portfolio and stronger Flutter and Dart skills.",
+       ar:"خلّصت البرنامج ببورتفوليو مشاريع أقوى ومهارات Flutter وDart أقوى."} }
 ];
 
 /* ================= DATA 7: toolbox tabs ================= */
@@ -388,10 +378,10 @@ var TIMELINE = [
       ar:"<strong>شهادات Microsoft Office</strong> — Excel وAccess 2019، وWord وPowerPoint وWindows 10 وOutlook 2019 والإنترنت (Microsoft Egypt)." }
   ]},
   { year:"2026", items:[
-    { en:"<strong>Flutter training, back to back</strong> — EG-24 Flutter & Dart course, 30 hours with Eng. Hady Heikal, and the 102-hour ITI cross-platform track.",
-      ar:"<strong>تدريب Flutter ورا بعضه</strong> — كورس EG-24 في Flutter وDart، و30 ساعة مع م. هادي هيكل، ومسار ITI متعدد المنصات 102 ساعة." },
-    { en:"<strong>DEPI training</strong> — going deeper into Flutter & Dart, practicing through real projects such as FitLife.",
-      ar:"<strong>تدريب DEPI</strong> — تعمّق أكتر في Flutter وDart، وتدريب من خلال مشاريع حقيقية زي FitLife." },
+    { en:"<strong>Flutter training, back to back</strong> — 30 hours with Eng. Hady Heikal, and the 102-hour ITI cross-platform track.",
+      ar:"<strong>تدريب Flutter ورا بعضه</strong> — 30 ساعة مع م. هادي هيكل، ومسار ITI متعدد المنصات 102 ساعة." },
+    { en:"<strong>DEPI training completed</strong> — went deeper into Flutter & Dart, practicing through real projects such as FitLife.",
+      ar:"<strong>إتمام تدريب DEPI</strong> — تعمّقت أكتر في Flutter وDart، وتدرّبت من خلال مشاريع حقيقية زي FitLife." },
     { en:"<strong>Three working apps</strong> — StyliQ, Metro App and FitLife, shown above with their real screens.",
       ar:"<strong>تلات تطبيقات شغالة</strong> — StyliQ وMetro App وFitLife، معروضة فوق بشاشاتها الحقيقية." }
   ]},
@@ -553,7 +543,7 @@ function renderExperience(){
       + '<button type="button" class="exp-head" data-exp="'+i+'" aria-expanded="'+open+'">'
       +   '<span class="exp-logo"><img src="'+x.logo+'" alt="'+x.logoAlt+'" loading="lazy" decoding="async" /></span>'
       +   '<span class="exp-head-text"><strong>'+pick(x.title)+'</strong><span>'+pick(x.sub)+'</span></span>'
-      +   '<span class="exp-status '+x.status+'">'+(x.status === "done" ? I18N[lang].expDone : I18N[lang].expOngoing)+'</span>'
+      +   '<span class="exp-status '+x.status+'">'+I18N[lang].expDone+'</span>'
       +   '<span class="exp-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>'
       + '</button>'
       + '<div class="exp-body"'+(open ? "" : ' style="max-height:0"')+'><div class="exp-car">'

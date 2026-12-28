@@ -410,8 +410,6 @@ html[dir="rtl"] .exp-head-text strong{font-family:var(--font-ar-display);font-we
 html[dir="rtl"] .exp-status{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
 .exp-status.done{background:rgba(14,124,123,.14);color:var(--teal)}
 [data-theme="dark"] .exp-status.done{color:var(--teal-bright)}
-.exp-status.ongoing{background:rgba(255,90,31,.14);color:var(--orange-deep)}
-[data-theme="dark"] .exp-status.ongoing{color:#FF8A50}
 .exp-chev{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);display:grid;place-items:center;flex:none;transition:.35s;color:var(--ink)}
 .exp-chev svg{width:17px;height:17px}
 .exp-item.open .exp-chev{transform:rotate(180deg);background:var(--orange);border-color:var(--orange);color:#fff}

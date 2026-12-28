@@ -5,8 +5,8 @@ ink + fiery orange, typography-first, with a floating glass pill header,
 giant mixed sans/serif name, orbit rings around the portrait, full-width
 a violet flower "My Projects" section with glass cards and tilted phone
 frames (StyliQ, MASAR, FitLife), a giant marquee, numbered service
-rows, a journey card (college + ITI/DEPI training + toolbox), certificate
-rows with previews, and a WhatsApp contact form. English/Arabic (full RTL)
+rows, a journey card (college + ITI/DEPI training, both completed +
+toolbox), four certificate rows with previews, and a WhatsApp contact form. English/Arabic (full RTL)
 and light/dark themes are built in.
 
 > This is a test variant only. The main portfolio lives elsewhere
