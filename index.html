@@ -128,12 +128,26 @@
 <!-- ===================== PROJECTS ===================== -->
 <section class="section" id="projects">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow reveal"><span class="eyebrow-dot" aria-hidden="true"></span>SELECTED WORK — 2025 / 2026</p>
-      <h2 class="section-title reveal"><span data-i18n="projTitleA">Selected</span> <em data-i18n="projTitleB">Projects</em></h2>
-      <p class="section-sub reveal" data-i18n="projSub">Three working apps, shown with their real screens. Tap a card to walk through it screen by screen.</p>
+    <div class="pf-panel reveal">
+      <div class="pf-head">
+        <div class="pf-head-text">
+          <p class="pf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span data-i18n="projBadge">My Work</span></p>
+          <h2 class="pf-title"><span data-i18n="projTitleA">My</span> <em data-i18n="projTitleB">Projects</em></h2>
+          <p class="pf-sub" data-i18n="projSub">A collection of mobile applications I’ve built with passion and creativity.</p>
+          <div class="pf-filters" id="projFilters" role="group" aria-label="Project filters">
+            <button type="button" class="pf-filter is-active" data-filter="all" data-i18n="projFilterAll">All</button>
+            <button type="button" class="pf-filter" data-filter="flutter">Flutter</button>
+            <button type="button" class="pf-filter" data-filter="mobile" data-i18n="projFilterMobile">Mobile Apps</button>
+          </div>
+        </div>
+        <div class="pf-visual" aria-hidden="true">
+          <svg class="pf-arrow" viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10c26-8 52 2 66 18 8 9 8 18 2 24"/><path d="M62 50l12 4-2-13"/></svg>
+          <div class="pf-flower"></div>
+        </div>
+      </div>
+      <div id="projList" class="pf-grid"></div>
+      <div class="pf-dots" id="projDots" aria-hidden="true"></div>
     </div>
-    <div id="projList"></div>
   </div>
 </section>
 

@@ -32,9 +32,10 @@ en:{
   heroRole:"Junior Flutter Developer",
   heroLede:"Clean user flows, solid state management with <strong>BLoC/Cubit</strong>, and real data behind every screen — for <strong>Android &amp; iOS</strong> from one Flutter codebase. Three working apps below, shown with their real screens.",
   ctaJourney:"See the real app screens", ctaCv:"Download CV",
-  projTitleA:"Selected", projTitleB:"Projects",
-  projSub:"Three working apps, shown with their real screens. Tap a card to walk through it screen by screen.",
-  viewProject:"View project", viewCode:"View the code on GitHub",
+  projBadge:"My Work", projTitleA:"My", projTitleB:"Projects",
+  projSub:"A collection of mobile applications I’ve built with passion and creativity.",
+  projFilterAll:"All", projFilterMobile:"Mobile Apps",
+  viewProject:"View Project", viewCode:"View the code on GitHub",
   showClose:"Close project", showPrev:"Previous screen", showNext:"Next screen",
   prev:"Back", next:"Next screen",
   aboutEyebrow:"ABOUT",
@@ -83,8 +84,9 @@ ar:{
   heroRole:"Junior Flutter Developer",
   heroLede:"تجربة استخدام واضحة، وإدارة حالة منظمة بـ <strong>BLoC/Cubit</strong>، وبيانات حقيقية ورا كل شاشة — لـ <strong>Android &amp; iOS</strong> من كود Flutter واحد. تحت هتلاقي تلات تطبيقات شغالة، معروضة بشاشاتها الحقيقية.",
   ctaJourney:"شوف شاشات التطبيقات الحقيقية", ctaCv:"تنزيل الـCV",
-  projTitleA:"أبرز", projTitleB:"المشاريع",
-  projSub:"تلات تطبيقات شغالة، معروضة بشاشاتها الحقيقية. دوس على أي كارت وامشِ فيه شاشة بشاشة.",
+  projBadge:"أعمالي", projTitleA:"أبرز", projTitleB:"المشاريع",
+  projSub:"مجموعة تطبيقات موبايل بنيتها بشغف وإبداع.",
+  projFilterAll:"الكل", projFilterMobile:"تطبيقات موبايل",
   viewProject:"شوف المشروع", viewCode:"شوف الكود على GitHub",
   showClose:"اقفل المشروع", showPrev:"الشاشة اللي قبلها", showNext:"الشاشة اللي بعدها",
   prev:"رجوع", next:"الشاشة اللي بعدها",
@@ -168,14 +170,14 @@ var PROJECTS = [
   ]
 },
 {
-  id:"metro", name:"Metro App", color:"#d64545",
-  tag:{en:"Cairo Metro Trip Planner", ar:"مخطط رحلات مترو القاهرة"},
+  id:"metro", name:"MASAR", color:"#d64545",
+  tag:{en:"Cairo Metro route-planning, made easier", ar:"تخطيط رحلات مترو القاهرة بسهولة"},
   desc:{en:"Plan a Cairo Metro trip in seconds: pick your stations, see the route, the ticket price and how long the ride takes — or let GPS find your nearest station.",
         ar:"خطط رحلة مترو القاهرة في ثواني: اختار المحطات، وشوف الطريق وسعر التذكرة ومدة الرحلة — أو خلي الـGPS يلاقيلك أقرب محطة."},
   stack:["Flutter","Dart","GPS nearest station","Line network data"],
   role:{en:"<strong>My role:</strong> built the full app — station data, route logic and interface.",
         ar:"<strong>دوري:</strong> بنيت التطبيق كامل — بيانات المحطات، منطق الطريق، والواجهة."},
-  github:"https://github.com/ahmedelngar2005-alt/updated_metro_app",
+  github:"https://github.com/azronvexar-del/masar",
   steps:[
     { img:"assets/images/metro-1.webp",
       cap:{en:"Screen 1 · Home", ar:"الشاشة ١ · الرئيسية"},
@@ -419,32 +421,33 @@ function pick(v){ return (v && typeof v === "object") ? v[lang] : v; }
 function pad(n){ return (n < 10 ? "0" : "") + n; }
 
 /* ---------- projects ---------- */
+var PROJ_ICONS = {
+  styliq:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7a2 2 0 1 0-2-2"/><path d="M12 7v3"/><path d="M12 10 3.6 15.2A1.6 1.6 0 0 0 5.4 18h13.2a1.6 1.6 0 0 0 1.8-2.8L12 10Z"/></svg>',
+  metro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><circle cx="9" cy="13.2" r=".6" fill="currentColor"/><circle cx="15" cy="13.2" r=".6" fill="currentColor"/><path d="m8 20-2 1.5M16 20l2 1.5M9 16l-1 4M15 16l1 4"/></svg>',
+  fitlife:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>'
+};
+var projFilter = "all";
 function renderProjects(){
-  $("projList").innerHTML = PROJECTS.map(function(p, i){
-    var phones = [0,1,2].map(function(k){
-      var st = p.steps[(k + (p.id === "styliq" ? 1 : 0)) % p.steps.length];
-      var cls = ["ph-a","ph-b","ph-c"][k];
-      return '<div class="phone '+cls+'"><span class="phone-notch" aria-hidden="true"></span>'
-        + '<img src="'+st.img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></div>';
-    }).join("");
-    return '<article class="proj-card proj-'+p.id+' reveal" data-open="'+i+'" tabindex="0" role="button" '
+  var list = $("projList");
+  list.innerHTML = PROJECTS.map(function(p, i){
+    var st = p.steps[p.id === "styliq" ? 1 : 0];
+    var show = projFilter === "all" || projFilter === "flutter" || projFilter === "mobile";
+    return '<article class="pf-card pf-'+p.id+(show ? "" : " pf-hidden")+'" data-open="'+i+'" tabindex="0" role="button" '
       + 'aria-label="'+L("Open the ","افتح مشروع ")+p.name+L(" project","")+'">'
-      + '<div class="proj-grid">'
-      +   '<div class="proj-info">'
-      +     '<div class="proj-meta"><span class="proj-num">'+pad(i+1)+' / '+pad(PROJECTS.length)+'</span>'
-      +     '<span class="proj-cat">'+p.tag[lang]+'</span></div>'
-      +     '<h3 class="proj-name" dir="ltr">'+p.name+'</h3>'
-      +     '<p class="proj-desc">'+p.desc[lang]+'</p>'
-      +     '<div class="tag-row" dir="ltr">'+p.stack.map(function(s){return "<span>"+s+"</span>";}).join("")+'</div>'
-      +     '<div class="proj-actions">'
-      +       '<span class="proj-view"><span class="btn-circle" aria-hidden="true">'+ARROW_DIAG+'</span>'+I18N[lang].viewProject+'</span>'
-      +       '<a class="proj-gh" href="'+p.github+'" target="_blank" rel="noopener" aria-label="GitHub — '+p.name+'">'+GH_SVG+'<span>GitHub</span></a>'
-      +     '</div>'
+      + '<div class="pf-card-glow" aria-hidden="true"></div>'
+      + '<div class="pf-phone" aria-hidden="true"><img src="'+st.img+'" alt="" width="720" height="1280" loading="lazy" decoding="async" /></div>'
+      + '<div class="pf-card-info">'
+      +   '<span class="pf-icon" aria-hidden="true">'+PROJ_ICONS[p.id]+'</span>'
+      +   '<h3 class="pf-name" dir="ltr">'+p.name+'</h3>'
+      +   '<p class="pf-tag">'+p.tag[lang]+'</p>'
+      +   '<div class="pf-card-actions">'
+      +     '<span class="pf-view">'+I18N[lang].viewProject
+      +       '<span class="pf-view-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></span>'
+      +     '<a class="pf-gh" href="'+p.github+'" target="_blank" rel="noopener" aria-label="GitHub — '+p.name+'">'+GH_SVG+'</a>'
       +   '</div>'
-      +   '<div class="proj-phones" aria-hidden="true">'+phones+'</div>'
       + '</div></article>';
   }).join("");
-  Array.prototype.forEach.call($("projList").querySelectorAll("[data-open]"), function(el){
+  Array.prototype.forEach.call(list.querySelectorAll("[data-open]"), function(el){
     el.addEventListener("click", function(e){
       if (e.target.closest("a")) return;
       openShowcase(parseInt(el.getAttribute("data-open"), 10), el);
@@ -456,7 +459,48 @@ function renderProjects(){
       }
     });
   });
+  var dots = $("projDots");
+  if (dots){
+    dots.innerHTML = PROJECTS.map(function(p, i){
+      return '<button type="button" class="pf-dot'+(i === 0 ? " is-active" : "")+'" data-dot="'+i+'" aria-label="'+p.name+'"></button>';
+    }).join("");
+    Array.prototype.forEach.call(dots.querySelectorAll("[data-dot]"), function(d){
+      d.addEventListener("click", function(){
+        var card = list.children[parseInt(d.getAttribute("data-dot"), 10)];
+        if (card) card.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"nearest", inline:"center"});
+        setActiveDot(parseInt(d.getAttribute("data-dot"), 10));
+      });
+    });
+  }
 }
+function setActiveDot(i){
+  var dots = $("projDots"); if (!dots) return;
+  Array.prototype.forEach.call(dots.children, function(d, k){
+    d.classList.toggle("is-active", k === i);
+  });
+}
+(function initProjFilters(){
+  var box = $("projFilters"); if (!box) return;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-filter]"), function(btn){
+    btn.addEventListener("click", function(){
+      projFilter = btn.getAttribute("data-filter");
+      Array.prototype.forEach.call(box.querySelectorAll("[data-filter]"), function(b){
+        b.classList.toggle("is-active", b === btn);
+      });
+      renderProjects();
+      observeReveal();
+    });
+  });
+  var list = $("projList");
+  if (list){
+    list.addEventListener("scroll", function(){
+      if (!list.children.length) return;
+      var w = list.children[0].offsetWidth + 18;
+      var i = Math.round(Math.abs(list.scrollLeft) / w);
+      setActiveDot(Math.max(0, Math.min(PROJECTS.length - 1, i)));
+    }, {passive:true});
+  }
+})();
 
 /* ---------- skills / services / marquee ---------- */
 function renderSkills(){

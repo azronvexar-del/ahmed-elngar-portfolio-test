@@ -3,7 +3,8 @@
 A **test / experiment variant** of Ahmed M Elngar's portfolio: warm cream +
 ink + fiery orange, typography-first, with a floating glass pill header,
 giant mixed sans/serif name, orbit rings around the portrait, full-width
-pastel project cards with phone frames, a giant marquee, numbered service
+a violet flower "My Projects" section with glass cards and tilted phone
+frames (StyliQ, MASAR, FitLife), a giant marquee, numbered service
 rows, a journey card (college + ITI/DEPI training + toolbox), certificate
 rows with previews, and a WhatsApp contact form. English/Arabic (full RTL)
 and light/dark themes are built in.
@@ -32,7 +33,9 @@ README.md                   this file
 - **Text (EN/AR):** `js/main.js` → `I18N` object. Keep both languages in parity.
 - **Projects:** `js/main.js` → `PROJECTS` array (name, tag, description,
   stack, role, GitHub link, and 4 real screens with captions per app).
-  Clicking a card opens the full-screen showcase from this data.
+  Clicking a card opens the full-screen showcase from this data. The
+  flower visual in the section header is embedded as a data URI at the
+  end of `css/style.css` (`.pf-flower`).
 - **Certificates:** `js/main.js` → `CERTS` array (title, issuer, date,
   detail, image). Rows, previews and the lightbox render from it.
 - **Skills / services / experience / toolbox / timeline / marquee:**
